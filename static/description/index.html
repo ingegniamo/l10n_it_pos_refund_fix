@@ -1,0 +1,40 @@
+<section style="font-family: Arial, sans-serif; color: #1f2937; max-width: 900px; margin: 0 auto;">
+    <div style="background: #F1972B; color: #ffffff; padding: 24px 32px; border-radius: 8px;">
+        <h1 style="margin: 0; font-size: 28px;">Italian POS Refund Discount Fix</h1>
+        <p style="margin: 8px 0 0; font-size: 16px;">Refunds with a global discount print as reso, not storno, on Epson RT fiscal printers.</p>
+    </div>
+
+    <div style="padding: 24px 8px;">
+        <h2 style="color: #F1972B; font-size: 20px;">The problem</h2>
+        <p style="line-height: 1.6;">
+            On Odoo 19 <code>pos_discount</code> reapplies the global discount line on refund
+            orders with a positive quantity and inconsistent price signs. In <code>l10n_it_pos</code>
+            the order then fails the <code>every(qty &lt; 0)</code> refund check, so the fiscal
+            header drops the return reference, and the discount line is sent as a sale line
+            (<code>printRecItem</code>) inside the refund. The Epson RT voids the receipt
+            (<strong>storno</strong>) and drops the discount instead of recording a return
+            (<strong>reso</strong>).
+        </p>
+
+        <h2 style="color: #F1972B; font-size: 20px;">The fix</h2>
+        <ul style="line-height: 1.6;">
+            <li><strong>Refund detection</strong>: <code>PosOrder.isRefunded</code> keys on line
+                linkage and ignores discount and reward lines, so the return reference message is
+                emitted.</li>
+            <li><strong>Discount rendering</strong>: the fiscal document sends the global discount
+                line as the same <code>printRecItemAdjustment</code> already used on sales, instead
+                of a sale line.</li>
+        </ul>
+
+        <h2 style="color: #F1972B; font-size: 20px;">Requirements</h2>
+        <p style="line-height: 1.6;">
+            Depends on <code>l10n_it_pos</code>. Effective when <code>pos_discount</code> is also
+            installed; otherwise it does nothing.
+        </p>
+    </div>
+
+    <div style="border-top: 2px solid #F1972B; padding: 16px 8px; font-size: 14px; color: #6b7280;">
+        <p style="margin: 0;"><strong>STeSI Consulting</strong> — Michele Di Croce
+            (dicroce.m@stesi.consulting)</p>
+    </div>
+</section>
