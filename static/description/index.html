@@ -1,7 +1,7 @@
 <section style="font-family: Arial, sans-serif; color: #1f2937; max-width: 900px; margin: 0 auto;">
     <div style="background: #F1972B; color: #ffffff; padding: 24px 32px; border-radius: 8px;">
         <h1 style="margin: 0; font-size: 28px;">Italian POS Refund Discount Fix</h1>
-        <p style="margin: 8px 0 0; font-size: 16px;">Refunds with a global discount or a rounding print as reso, not storno, on Epson RT fiscal printers.</p>
+        <p style="margin: 8px 0 0; font-size: 16px;">Refunds with a global discount print as reso, not storno, on Epson RT fiscal printers.</p>
     </div>
 
     <div style="padding: 24px 8px;">
@@ -24,9 +24,6 @@
             <li><strong>Discount rendering</strong>: the fiscal document sends the global discount
                 line as the same <code>printRecItemAdjustment</code> already used on sales, instead
                 of a sale line.</li>
-            <li><strong>Rounding</strong>: on a refund the rounding adjustment type is reversed, so a
-                rounding discount is no longer sent to the printer as a surcharge and the refund
-                no longer exceeds the original document.</li>
         </ul>
 
         <h2 style="color: #F1972B; font-size: 20px;">Requirements</h2>
